@@ -14,7 +14,7 @@ This comprehensive tutorial walks through a complete germline variant calling pi
 9. [Variant Filtering](#variant-filtering)
 10. [Final Processing & Annotation](#final-processing--annotation)
 
----
+
 
 ## Pipeline Overview
 
@@ -36,7 +36,7 @@ This Snakemake pipeline follows GATK best practices and processes:
 Raw FASTQ → QC → Alignment → Duplicate Removal → BQSR → Variant Calling → Filtering → Analysis-Ready VCF
 ```
 
----
+
 
 ## Data Preparation & Downloads
 
@@ -142,7 +142,7 @@ rule download_known_sites:
 - Known variants help calibrate quality scores accurately
 - Improves downstream variant calling sensitivity and specificity
 
----
+
 
 ## Quality Control Assessment
 
@@ -162,7 +162,7 @@ rule fastqc:
 **FastQC Assessment Areas:**
 
 | Metric | Good Quality | Poor Quality | Impact |
-|--------|-------------|--------------|---------|
+|--|-|--||
 | **Per Base Quality** | >30 across read | <20 at 3' end | Alignment accuracy |
 | **Per Sequence Quality** | Peak at >35 | Peak at <25 | Overall data quality |
 | **GC Content** | ~42% (human) | Unusual distribution | Bias indicators |
@@ -182,7 +182,7 @@ OK:    ████████████▓▓▓▓▓▓▓▓ (Q20-30)
 Poor:  ████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ (<Q20)
 ```
 
----
+
 
 ## Read Alignment
 
@@ -233,7 +233,7 @@ Mapping Quality (MAPQ) Score Interpretation:
 - Fast and memory-efficient
 - Industry standard for human genome alignment
 
----
+
 
 ## Post-Alignment Processing
 
@@ -273,7 +273,7 @@ Reads:    ATCGATCGATCG  ← Original
 - Optical duplicate rate (should be <5%)
 - Library complexity estimates
 
----
+
 
 ## Base Quality Score Recalibration (BQSR)
 
@@ -331,7 +331,7 @@ After BQSR:  Reported Q30, Actual Q30 (accurate)
 - Data with systematic biases (GC content, sequence context)
 - Multi-sample analyses requiring consistent quality metrics
 
----
+
 
 ## Quality Metrics Collection
 
@@ -350,7 +350,7 @@ rule alignment_metrics:
 **Key Alignment Metrics:**
 
 | Metric | Excellent | Good | Concerning |
-|--------|-----------|------|------------|
+|--|--|||
 | **Total Reads** | >50M | >20M | <10M |
 | **% Aligned** | >95% | >90% | <85% |
 | **% Properly Paired** | >90% | >85% | <80% |
@@ -381,7 +381,7 @@ Poor Library:     ████▓▓▓▓████     (broad distribution)
 Contamination:    ████    ████     (multiple peaks)
 ```
 
----
+
 
 ## Variant Discovery
 
@@ -444,7 +444,7 @@ rule select_indels:
 - **MNP (Multi-Nucleotide Polymorphism)**: AT→GC
 - **Complex**: Combination of above types
 
----
+
 
 ## Variant Filtering
 
@@ -470,7 +470,7 @@ rule filter_snps:
 **SNP Filter Explanations:**
 
 | Filter | Threshold | Purpose | Biological Interpretation |
-|--------|-----------|---------|---------------------------|
+|--|--|||
 | **QD < 2.0** | Quality by Depth | Low-confidence variants | Insufficient evidence relative to coverage |
 | **FS > 60.0** | Fisher Strand | Strand bias | Variant only seen on one DNA strand |
 | **MQ < 40.0** | Mapping Quality | Poor alignment | Reads align to multiple genome locations |
@@ -504,7 +504,7 @@ rule filter_indels:
 - Higher SOR threshold (10.0 vs 4.0)
 - No mapping quality filters (indels inherently more ambiguous)
 
----
+
 
 ## Final Processing & Annotation
 
@@ -562,7 +562,7 @@ chr1    12345   1       2       25      0.5
 chr1    67890   2       2       30      1.0
 ```
 
----
+
 
 ## Pipeline Quality Assessment
 
@@ -601,7 +601,7 @@ chr1    67890   2       2       30      1.0
 - **Possible causes**: Under-filtering, systematic errors
 - **Solutions**: Tighten filters, check for batch effects, validate subset
 
----
+
 
 ## Downstream Analysis Options
 
@@ -629,7 +629,7 @@ vcftools --vcf analysis-ready-snps.vcf --bed clinical-regions.bed
 bcftools stats analysis-ready-snps.vcf > variant-stats.txt
 ```
 
----
+
 
 ## Best Practices Summary
 
@@ -657,7 +657,7 @@ bcftools stats analysis-ready-snps.vcf > variant-stats.txt
 3. **Functional prediction**: Use multiple prediction algorithms
 4. **Expert review**: Involve clinical geneticists for interpretation
 
----
+
 
 ## Conclusion
 
